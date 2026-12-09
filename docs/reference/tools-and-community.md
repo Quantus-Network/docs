@@ -16,6 +16,14 @@ All Quantus tools, resources, and community channels in one place.
 | Quantus Wallet | [linktr.ee/quantusnetwork](https://linktr.ee/quantusnetwork) | Mobile wallet for iOS and Android |
 | Subsquid Indexer | [subsquid.quantus.com](https://subsquid.quantus.com/blue/graphql) | GraphQL API for querying blocks, transactions, and miner rewards |
 
+## Community Miners
+
+Independent third-party miners maintained by the community. Not operated or endorsed by Quantus Network; verify release checksums and fees before running.
+
+| Miner | Link | Description |
+|-------|------|-------------|
+| qtc88 | [github.com/dot88hash/qtc88-miner](https://github.com/dot88hash/qtc88-miner) | Open-source (MIT) multi-arch CUDA 12 / Rust QPoW Poseidon2 miner (`sm_75/86/89/90` + `compute_90` PTX, static `libcudart_static` with zero `libnvrtc` dependency); supports Stratum V1 (TCP/TLS), `quantus-node` QUIC SOLO, HiveOS, and live `--fee-audit` (`0.88%` dev fee) |
+
 ## Research and Publications
 
 | Resource | Link |
