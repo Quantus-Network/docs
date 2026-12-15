@@ -5,130 +5,81 @@ title: Repository Map
 
 # Repository Map
 
-All Quantus source code lives in the [Quantus-Network](https://github.com/Quantus-Network) GitHub organization. This page catalogs every repository, organized by function.
+All Quantus source code lives in the [Quantus-Network](https://github.com/Quantus-Network) GitHub organization. The sections below cover the repositories that make up the chain and its client, mining, and infrastructure stack. Other public repositories are listed at the end.
 
-Each repo links to GitHub and [DeepWiki](https://deepwiki.com) (AI-generated documentation for deeper code exploration).
+Each entry links to GitHub and, where the repository is indexed, to [DeepWiki](https://deepwiki.com) (AI-generated documentation for deeper code exploration). The **Docs** column points to the pages on this site that explain the concepts the repository implements.
 
 ## Core Protocol
 
-The two main repositories containing the blockchain node and ZK proof system.
+| Repository | Language | Description | Docs |
+|------------|----------|-------------|------|
+| [chain](https://github.com/Quantus-Network/chain) · [DeepWiki](https://deepwiki.com/Quantus-Network/chain) | Rust | Node, runtime, and pallets. QPoW consensus, wormhole, reversible transfers, multisig, vesting, treasury, governance, post-quantum networking, and the external miner API. | [Architecture](../architecture.md), [QPoW](../deep-dives/qpow.md), [Wormhole](../deep-dives/wormhole.md), [Safety](../deep-dives/safety.md), [Mining guide](../guides/mining.md) |
+| [qp-zk-circuits](https://github.com/Quantus-Network/qp-zk-circuits) · [DeepWiki](https://deepwiki.com/Quantus-Network/qp-zk-circuits) | Rust | Zero-knowledge circuits on Plonky2: wormhole (leaf, private-batch, and public-batch provers, aggregator, verifier) and ownership circuits, plus shared gadgets. Published as the `qp-wormhole-*` and `qp-ownership-*` crates. | [Wormhole](../deep-dives/wormhole.md) |
 
-| Repository | Language | Description |
-|------------|----------|-------------|
-| [chain](https://github.com/Quantus-Network/chain) · [DeepWiki](https://deepwiki.com/Quantus-Network/chain) | Rust | Main blockchain node. Substrate-based with QPoW consensus, all pallets (wormhole, reversible transfers, multisig, governance, treasury), and mining infrastructure. |
-| [qp-zk-circuits](https://github.com/Quantus-Network/qp-zk-circuits) · [DeepWiki](https://deepwiki.com/Quantus-Network/qp-zk-circuits) | Rust | Zero-knowledge proof circuits built on Plonky2. Contains the wormhole circuit (prover, verifier, aggregator), voting circuit, and shared ZK gadgets. |
+The post-quantum networking stack and the ZK-compatible state machine, formerly separate repositories, are now vendored inside `chain`.
 
-## Cryptographic Libraries
+## Cryptography
 
-Purpose-built or forked cryptographic implementations.
+| Repository | Language | Description | Docs |
+|------------|----------|-------------|------|
+| [qp-rusty-crystals](https://github.com/Quantus-Network/qp-rusty-crystals) · [DeepWiki](https://deepwiki.com/Quantus-Network/qp-rusty-crystals) | Rust | ML-DSA (FIPS 204) and SLH-DSA implementations with hardened-only HD key derivation. Pure Rust, no_std. ML-DSA-87 **audited by Neodyme.** | [PQC](../deep-dives/pqc.md), [Audits](./audits.md) |
+| [qp-poseidon](https://github.com/Quantus-Network/qp-poseidon) · [DeepWiki](https://deepwiki.com/Quantus-Network/qp-poseidon) | Rust | Poseidon2 over the Goldilocks field. Used for block hashes, account IDs, QPoW mining, and ZK circuits. | [PQC](../deep-dives/pqc.md), [QPoW](../deep-dives/qpow.md) |
+| [qp-plonky2](https://github.com/Quantus-Network/qp-plonky2) · [DeepWiki](https://deepwiki.com/Quantus-Network/qp-plonky2) | Rust | Fork of Polygon Zero's Plonky2 proof system used by the wormhole circuits. Hash-based, no trusted setup. | [Wormhole](../deep-dives/wormhole.md) |
+| [qp-human-checkphrase](https://github.com/Quantus-Network/qp-human-checkphrase) | Python, Rust | Human-readable address check-phrases. | [Safety](../deep-dives/safety.md) |
 
-| Repository | Language | Description |
-|------------|----------|-------------|
-| [qp-rusty-crystals](https://github.com/Quantus-Network/qp-rusty-crystals) · [DeepWiki](https://deepwiki.com/Quantus-Network/qp-rusty-crystals) | Rust | ML-DSA-87 (Dilithium) implementation. Pure-Rust, no-std, constant-time. Includes HD-Lattice wallet derivation. **Audited by Neodyme.** |
-| [qp-poseidon](https://github.com/Quantus-Network/qp-poseidon) · [DeepWiki](https://deepwiki.com/Quantus-Network/qp-poseidon) | Rust | Poseidon2 hash function. Used for block headers, storage hashing, QPoW mining, and ZK circuits. |
-| [qp-poseidon-constants](https://github.com/Quantus-Network/qp-poseidon-constants) · [DeepWiki](https://deepwiki.com/Quantus-Network/qp-poseidon-constants) | Rust | Precomputed Poseidon2 constants for the Goldilocks field. |
-| [qp-plonky2](https://github.com/Quantus-Network/qp-plonky2) · [DeepWiki](https://deepwiki.com/Quantus-Network/qp-plonky2) | Rust | Quantus fork of Polygon Zero's Plonky2 proof system. STARK-based, no trusted setup. |
-| [qp-human-checkphrase](https://github.com/Quantus-Network/qp-human-checkphrase) · [DeepWiki](https://deepwiki.com/Quantus-Network/qp-human-checkphrase) | Python | Human-readable BIP-39 address checksums ("check-phrases"). |
+## Clients and SDKs
 
-## Post-Quantum Networking
+| Repository | Language | Description | Docs |
+|------------|----------|-------------|------|
+| [quantus-cli](https://github.com/Quantus-Network/quantus-cli) · [DeepWiki](https://deepwiki.com/Quantus-Network/quantus-cli) | Rust | Command-line client and Rust library built on subxt: wallets, signing, transfers, generic pallet calls. | [Architecture](../architecture.md) |
+| [quantus-apps](https://github.com/Quantus-Network/quantus-apps) · [DeepWiki](https://deepwiki.com/Quantus-Network/quantus-apps) | Dart | Mobile, desktop, and cold wallets, the Miner App, and the Dart SDK (`quantus_sdk`). | -- |
+| [quantus-wasm](https://github.com/Quantus-Network/quantus-wasm) | Rust | JavaScript/WASM wrapper for Quantus primitives (ML-DSA signing, key derivation, Poseidon2). | [PQC](../deep-dives/pqc.md) |
+| [polkadart](https://github.com/Quantus-Network/polkadart) | Dart | Fork of the Polkadart SDK with the Quantus ML-DSA signature scheme. | -- |
+| [quantus_ur](https://github.com/Quantus-Network/quantus_ur) | Rust | UR QR encoding for air-gapped signing with hardware wallets. | -- |
 
-Forked networking libraries with classical crypto replaced by PQC primitives.
+## Mining
 
-| Repository | Language | Description |
-|------------|----------|-------------|
-| [qp-libp2p-identity](https://github.com/Quantus-Network/qp-libp2p-identity) · [DeepWiki](https://deepwiki.com/Quantus-Network/qp-libp2p-identity) | Rust | PQ fork of rust-libp2p-identity. Dilithium-based peer identity. |
-| [qp-libp2p-noise](https://github.com/Quantus-Network/qp-libp2p-noise) · [DeepWiki](https://deepwiki.com/Quantus-Network/qp-libp2p-noise) | Rust | PQ fork of rust-libp2p-noise. ML-KEM-768 + ML-DSA-87 for P2P channel encryption. |
-| [sc-network-pqc](https://github.com/Quantus-Network/sc-network-pqc) · [DeepWiki](https://deepwiki.com/Quantus-Network/sc-network-pqc) | Rust | PQ fork of Substrate's sc-network. |
-
-## Client Applications
-
-User-facing software for interacting with the network.
-
-| Repository | Language | Description |
-|------------|----------|-------------|
-| [quantus-cli](https://github.com/Quantus-Network/quantus-cli) · [DeepWiki](https://deepwiki.com/Quantus-Network/quantus-cli) | Rust | Command-line client for Quantus. |
-| [quantus-apps](https://github.com/Quantus-Network/quantus-apps) · [DeepWiki](https://deepwiki.com/Quantus-Network/quantus-apps) | Dart | Mobile and desktop wallet plus the desktop mining GUI (Flutter). |
-| [quantus-miner](https://github.com/Quantus-Network/quantus-miner) · [Latest Release](https://github.com/Quantus-Network/quantus-miner/releases/latest) · [DeepWiki](https://deepwiki.com/Quantus-Network/quantus-miner) | Rust | External mining software (CPU/GPU). |
-| [quantus_ur](https://github.com/Quantus-Network/quantus_ur) · [DeepWiki](https://deepwiki.com/Quantus-Network/quantus_ur) | Rust | UR QR code implementation for hardware wallet communication. |
+| Repository | Language | Description | Docs |
+|------------|----------|-------------|------|
+| [quantus-miner](https://github.com/Quantus-Network/quantus-miner) · [Latest Release](https://github.com/Quantus-Network/quantus-miner/releases/latest) · [DeepWiki](https://deepwiki.com/Quantus-Network/quantus-miner) | Rust | External CPU/GPU miner. | [Miner protocol](../deep-dives/miner-protocol.md), [Mining guide](../guides/mining.md) |
 
 ## Infrastructure
 
-Operations, monitoring, and data indexing.
+| Repository | Language | Description | Docs |
+|------------|----------|-------------|------|
+| [explorer](https://github.com/Quantus-Network/explorer) · [DeepWiki](https://deepwiki.com/Quantus-Network/explorer) | TypeScript | Block explorer at [explorer.quantus.com](https://explorer.quantus.com). | [Tools](./tools-and-community.md) |
+| [quantus-subsquid-public](https://github.com/Quantus-Network/quantus-subsquid-public) | TypeScript | Subsquid indexer: blocks, extrinsics, transfers, and miner rewards in Postgres, served over GraphQL. | -- |
+| [chain-telemetry](https://github.com/Quantus-Network/chain-telemetry) | Rust, TypeScript | Fork of Substrate Telemetry. Backend and frontend for node telemetry. | -- |
 
-| Repository | Language | Description |
-|------------|----------|-------------|
-| [explorer](https://github.com/Quantus-Network/explorer) · [DeepWiki](https://deepwiki.com/Quantus-Network/explorer) | TypeScript | Custom block explorer built on Subsquid. |
-| [monitoring](https://github.com/Quantus-Network/monitoring) · [DeepWiki](https://deepwiki.com/Quantus-Network/monitoring) | Shell | Network monitoring scripts and configurations. |
-| [chain-telemetry](https://github.com/Quantus-Network/chain-telemetry) · [DeepWiki](https://deepwiki.com/Quantus-Network/chain-telemetry) | Rust | Telemetry service for chain metrics. |
-| [n8n-workflows](https://github.com/Quantus-Network/n8n-workflows) · [DeepWiki](https://deepwiki.com/Quantus-Network/n8n-workflows) | -- | n8n automation workflows. |
+## Specifications
 
-## NEAR Integration
+| Repository | Language | Description | Docs |
+|------------|----------|-------------|------|
+| [improvement-proposals](https://github.com/Quantus-Network/improvement-proposals) | Markdown | Quantus Improvement Proposals (QIPs). | -- |
+| [docs](https://github.com/Quantus-Network/docs) | Markdown | Source of this documentation site. | -- |
 
-Cross-chain bridge infrastructure using NEAR's chain abstraction.
+## How They Fit Together
 
-| Repository | Language | Description |
-|------------|----------|-------------|
-| [near-mpc](https://github.com/Quantus-Network/near-mpc) · [DeepWiki](https://deepwiki.com/Quantus-Network/near-mpc) | Rust | MPC node for secure multi-party threshold signature generation. **Under audit by Hashcloak.** |
-| [nearcore](https://github.com/Quantus-Network/nearcore) · [DeepWiki](https://deepwiki.com/Quantus-Network/nearcore) | Rust | Fork of NEAR Protocol reference client. |
+Dependencies below are taken from each repository's `Cargo.toml` or `pubspec.yaml`.
 
-## SDK and API Clients
+- **chain** builds on the cryptography repositories: `qp-rusty-crystals` for signatures and key derivation, `qp-poseidon` for hashing and mining, and the `qp-zk-circuits` verifier crates (with `qp-plonky2`) to check wormhole proofs on-chain.
+- **chain** also publishes crates that clients reuse: `qp-dilithium-crypto` (signature and account types) and `quantus-miner-api` (node-to-miner message types).
+- **qp-zk-circuits** is built on `qp-plonky2` and `qp-poseidon`.
+- **quantus-cli** talks to a node over JSON-RPC. It uses `qp-rusty-crystals`, `qp-poseidon`, and `qp-dilithium-crypto` for keys and signing, the `qp-zk-circuits` provers to build wormhole proofs client-side, `qp-human-checkphrase` for check-phrases, and `quantus_ur` for QR signing.
+- **quantus-apps** uses the `polkadart` fork for RPC and extrinsics. Its Rust core uses the same `qp-rusty-crystals`, `qp-poseidon`, `qp-zk-circuits`, and `quantus_ur` crates. The Miner App runs a node and the `quantus-miner` binary.
+- **quantus-wasm** packages `qp-rusty-crystals`, `qp-poseidon`, and `qp-dilithium-crypto` for JavaScript.
+- **quantus-miner** connects to a node over QUIC using `quantus-miner-api` and computes the QPoW hash with `qp-poseidon`.
+- **quantus-subsquid-public** indexes a node over RPC; **explorer** reads the indexer's GraphQL API.
+- **chain-telemetry** receives telemetry from nodes. The chain specs point nodes at `telemetry.quantus.com` by default.
 
-Libraries for building on Quantus.
+## Other Public Repositories
 
-| Repository | Language | Description |
-|------------|----------|-------------|
-| [quantus-api-client](https://github.com/Quantus-Network/quantus-api-client) · [DeepWiki](https://deepwiki.com/Quantus-Network/quantus-api-client) | Rust | Substrate API client over WebSockets. |
-| [polkadart](https://github.com/Quantus-Network/polkadart) · [DeepWiki](https://deepwiki.com/Quantus-Network/polkadart) | Dart | Fork of Polkadart -- Dart/Flutter SDK for Polkadot-compatible chains. |
-| [polkadot-js-api](https://github.com/Quantus-Network/polkadot-js-api) · [DeepWiki](https://deepwiki.com/Quantus-Network/polkadot-js-api) | TypeScript | Fork of Polkadot JS API. |
-
-## State and Storage
-
-ZK-compatible state management.
-
-| Repository | Language | Description |
-|------------|----------|-------------|
-| [zk-trie](https://github.com/Quantus-Network/zk-trie) · [DeepWiki](https://deepwiki.com/Quantus-Network/zk-trie) | Rust | ZK-friendly Substrate Patricia Merkle Trie. Uses Poseidon hashing for ZK-compatible state proofs. |
-| [zk-state-machine](https://github.com/Quantus-Network/zk-state-machine) · [DeepWiki](https://deepwiki.com/Quantus-Network/zk-state-machine) | Rust | Fork of Substrate sp-state-machine adapted for zk-trie. |
-
-## Data Indexing
-
-Forked indexing frameworks for the block explorer.
-
-| Repository | Language | Description |
-|------------|----------|-------------|
-| [squid-sdk](https://github.com/Quantus-Network/squid-sdk) · [DeepWiki](https://deepwiki.com/Quantus-Network/squid-sdk) | TypeScript | Fork of Subsquid SDK. Powers the explorer. |
-| [subql](https://github.com/Quantus-Network/subql) · [DeepWiki](https://deepwiki.com/Quantus-Network/subql) | TypeScript | Fork of SubQuery indexing framework. |
-
-## Content and Public-Facing
-
-Websites, documentation, and research.
-
-| Repository | Language | Description |
-|------------|----------|-------------|
-| [website](https://github.com/Quantus-Network/website) · [DeepWiki](https://deepwiki.com/Quantus-Network/website) | MDX | quantus.com main website. |
-| [report-card](https://github.com/Quantus-Network/report-card) · [DeepWiki](https://deepwiki.com/Quantus-Network/report-card) | Astro | Quantum Security Report Card -- rates other chains' quantum readiness. |
-| [privacy-score](https://github.com/Quantus-Network/privacy-score) · [DeepWiki](https://deepwiki.com/Quantus-Network/privacy-score) | TypeScript | Privacy scoring tool for blockchain protocols. |
-
-## Governance and Standards
-
-| Repository | Language | Description |
-|------------|----------|-------------|
-| [improvement-proposals](https://github.com/Quantus-Network/improvement-proposals) · [DeepWiki](https://deepwiki.com/Quantus-Network/improvement-proposals) | -- | Quantus Improvement Proposals (QIPs). |
-| [slips](https://github.com/Quantus-Network/slips) · [DeepWiki](https://deepwiki.com/Quantus-Network/slips) | Markdown | Fork of SatoshiLabs Improvement Proposals. |
-
-## Hardware Integration
-
-| Repository | Language | Description |
-|------------|----------|-------------|
-| [keystone3-firmware](https://github.com/Quantus-Network/keystone3-firmware) · [DeepWiki](https://deepwiki.com/Quantus-Network/keystone3-firmware) | C | Fork of Keystone hardware wallet firmware with PQ support. |
-
-## Internal Tools
-
-| Repository | Language | Description |
-|------------|----------|-------------|
-| [task-master](https://github.com/Quantus-Network/task-master) · [DeepWiki](https://deepwiki.com/Quantus-Network/task-master) | Rust | Task management system built on reversible transactions. |
-| [task-master-admin](https://github.com/Quantus-Network/task-master-admin) · [DeepWiki](https://deepwiki.com/Quantus-Network/task-master-admin) | TypeScript | Admin panel for task-master. |
-| [rusx](https://github.com/Quantus-Network/rusx) · [DeepWiki](https://deepwiki.com/Quantus-Network/rusx) | Rust | Rust SDK for the X / Twitter API v2. |
-| [hash-comparison](https://github.com/Quantus-Network/hash-comparison) · [DeepWiki](https://deepwiki.com/Quantus-Network/hash-comparison) | Rust | Benchmarks comparing hash function performance. |
-| [logs](https://github.com/Quantus-Network/logs) · [DeepWiki](https://deepwiki.com/Quantus-Network/logs) | -- | Operational logs. |
-
+| Repository | Language | Description | Docs |
+|------------|----------|-------------|------|
+| [near-mpc](https://github.com/Quantus-Network/near-mpc) · [DeepWiki](https://deepwiki.com/Quantus-Network/near-mpc) | Rust | Fork of the NEAR MPC node for threshold signature generation. **Under audit by Hashcloak.** | [NEAR Integration](../deep-dives/near-integration.md), [Audits](./audits.md) |
+| [nearcore](https://github.com/Quantus-Network/nearcore) | Rust | Fork of the NEAR Protocol reference client. | [NEAR Integration](../deep-dives/near-integration.md) |
+| [keystone3-firmware](https://github.com/Quantus-Network/keystone3-firmware) | C, Rust | Fork of Keystone 3 hardware wallet firmware with a Quantus app (ML-DSA signing via `qp-rusty-crystals`, QR via `quantus_ur`). | -- |
+| [slips](https://github.com/Quantus-Network/slips) | Markdown | Fork of SatoshiLabs Improvement Proposals. | -- |
+| [monitoring](https://github.com/Quantus-Network/monitoring) · [DeepWiki](https://deepwiki.com/Quantus-Network/monitoring) | Python | Network monitoring scripts and configuration. | -- |
+| [report-card](https://github.com/Quantus-Network/report-card) | Astro | Quantum Security Report Card: rates other chains' quantum readiness. | -- |
+| [privacy-score](https://github.com/Quantus-Network/privacy-score) | TypeScript | Privacy scoring tool for blockchain protocols. | -- |
